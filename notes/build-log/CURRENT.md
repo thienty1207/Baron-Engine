@@ -27,20 +27,20 @@
   v5.0.3 release remain pending until the full release gates pass. The corrected
   source is not yet pushed.
 - The first hosted attempt pushed source/tag `1d591c46f7cbb23321fa37ce79ac9c57836e2cf4`.
-  CI run `46156679215` passed format but failed Clippy on hosted Rust 1.100.1
-  (`needless_bool` in `code_graph.rs`). Release run `46156679045` failed before
-  publication; no public v5.0.3 assets exist.
-- Root cause: on non-Windows, the helper returned `true` for symlinks and then
-  fell through to `Ok(false)`, which Clippy 1.100.1 rejects as needless bool.
-  The fix keeps Windows symlink/reparse detection intact and directly returns
-  `metadata.file_type().is_symlink()` on other platforms.
+  CI run `46156679215` found `needless_bool` in `code_graph.rs`. After that
+  correction, run `46159291317` found the same pattern in the adapter helper;
+  the Linux tests passed and Windows tests were still running. Release run
+  `46159291082` failed before publication; no public v5.0.3 assets exist.
+- Workspace scan found the platform-conditional helper in Core, adapters, and
+  two CLI modules. All four now return the symlink predicate directly on
+  non-Windows while preserving Windows reparse-point detection.
 - Reverified locally with Rust 1.100.1 on Windows: format passed; full workspace
   tests passed (117 targets, 1156 passed, 0 failed, 4 ignored); warnings-denied
   Clippy passed; locked release build passed and `baron --version` prints
   `baron 5.0.3`.
-- Corrected source is not yet on GitHub. Next: push the verified commit to main,
-  move the unpublished `v5.0.3` tag to the exact commit, and require fresh hosted
-  Linux/Windows CI and release gates before announcing downloadable assets.
+- Corrected source is not yet on GitHub. Next: push the remaining three helper
+  corrections to main, move the unpublished `v5.0.3` tag to the exact commit, and require
+  fresh hosted Linux/Windows CI and release gates before announcing downloads.
 - `cargo build --release --locked -p baron-cli`: passed; binary reports
   `baron 5.0.3`.
 - `baron certify run <temporary-repo> --vault <temporary-vault> --profile

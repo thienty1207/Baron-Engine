@@ -7,9 +7,9 @@
   "candidateSourceBranch": "codex/codex-security-audit-focus",
   "candidateSourceCommit": null,
   "hostedCiRun": {
-    "id": 46156679215,
-    "statusAtLastCheck": "completed_failure_clippy_needless_bool",
-    "url": "https://github.com/thienty1207/Baron-Engine/actions/runs/46156679215"
+    "id": 46159291317,
+    "statusAtLastCheck": "clippy_failure_needless_bool_update_rs; linux_tests_passed; windows_tests_in_progress",
+    "url": "https://github.com/thienty1207/Baron-Engine/actions/runs/46159291317"
   },
   "releasePromotionStatus": "immutable_release_published",
   "stableReleaseCompletionPercent": 100,
@@ -23,10 +23,10 @@
   ],
   "remainingPhaseCount": 0,
   "currentPhase": "codex-security-audit-source-edit-vs-execution-gate",
-  "currentPhaseStatus": "V5.0.3_PUBLICATION_REPAIR; MAIN_AND_PRE_RELEASE_TAG_POINT_TO_1d591c4; HOSTED_FORMAT_PASSED; FIRST_HOSTED_CLIPPY_FAILED_NEEDLESS_BOOL_IN_CODE_GRAPH; LOCAL_WINDOWS_RUST_1.100.1_FORMAT_1156_TESTS_CLIPPY_AND_RELEASE_BUILD_PASSED; CORRECTED_SOURCE_NOT_YET_PUSHED; NO_V5.0.3_PUBLIC_ASSETS; SPEC-08_E2E_CODEX_DESKTOP_AND_TRUSTED_SANDBOX_ACCEPTANCE_PENDING; OTHER_PROVIDER_DEVELOPMENT_DEFERRED",
-  "nextAction": "Push the locally verified Clippy correction to main, retarget the unpublished v5.0.3 pre-release tag to that exact commit, wait for fresh hosted CI and release success, and verify the public assets before updating downloadable-release claims.",
+  "currentPhaseStatus": "V5.0.3_PUBLICATION_REPAIR; MAIN_AND_PRE_RELEASE_TAG_POINT_TO_57cd795; HOSTED_FORMAT_AND_LINUX_TESTS_PASSED; HOSTED_CLIPPY_FAILED_NEEDLESS_BOOL_IN_ADAPTER_UPDATE; WORKSPACE_SCAN_FOUND_AND_FIXED_FOUR_PLATFORM_CONDITIONAL_HELPERS; LOCAL_WINDOWS_RUST_1.100.1_FORMAT_1156_TESTS_CLIPPY_AND_RELEASE_BUILD_PASSED; CORRECTED_SOURCE_NOT_YET_PUSHED; NO_V5.0.3_PUBLIC_ASSETS; SPEC-08_E2E_CODEX_DESKTOP_AND_TRUSTED_SANDBOX_ACCEPTANCE_PENDING; OTHER_PROVIDER_DEVELOPMENT_DEFERRED",
+  "nextAction": "Push the remaining three verified symlink/reparse helper fixes to main, retarget the unpublished v5.0.3 tag to the exact commit, wait for fresh hosted CI and release success, and verify public assets before updating downloadable-release claims.",
   "currentRoadmap": {
-    "verifiedMainSha": "1d591c46f7cbb23321fa37ce79ac9c57836e2cf4",
+    "verifiedMainSha": "57cd795aba240cee8f0dc2d95333d4f4c814b076",
     "specs01Through05": "completed_and_merged",
     "spec06": {
       "status": "not_started",
