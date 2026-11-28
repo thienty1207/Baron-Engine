@@ -1,32 +1,32 @@
 {
   "project": "Baron Engine",
   "lastUpdated": "2026-11-28",
-  "stableRelease": "5.0.2",
-  "downloadableRelease": "5.0.2",
-  "candidateSourceVersion": "5.0.3",
-  "candidateSourceBranch": "codex/codex-security-audit-focus",
+  "stableRelease": "5.0.3",
+  "downloadableRelease": "5.0.3",
+  "candidateSourceVersion": null,
+  "candidateSourceBranch": null,
   "candidateSourceCommit": null,
   "hostedCiRun": {
-    "id": 46159291317,
-    "statusAtLastCheck": "clippy_failure_needless_bool_update_rs; linux_tests_passed; windows_tests_in_progress",
-    "url": "https://github.com/thienty1207/Baron-Engine/actions/runs/46159291317"
+    "id": 46160906267,
+    "statusAtLastCheck": "format_clippy_passed; linux_native_tests_passed; windows_native_tests_in_progress_at_last_check; release_workflow_passed_all_gates",
+    "url": "https://github.com/thienty1207/Baron-Engine/actions/runs/46160906267"
   },
   "releasePromotionStatus": "immutable_release_published",
   "stableReleaseCompletionPercent": 100,
-  "targetRelease": "5.0.2",
+  "targetRelease": "5.0.3",
   "targetReleaseCompletionPercent": 100,
-  "programTargetRelease": "5.0.2",
+  "programTargetRelease": "5.0.3",
   "programCompletionPercent": 100,
   "supportedAdapters": [
     "codex",
     "claude"
   ],
   "remainingPhaseCount": 0,
-  "currentPhase": "codex-security-audit-source-edit-vs-execution-gate",
-  "currentPhaseStatus": "V5.0.3_PUBLICATION_REPAIR; MAIN_AND_PRE_RELEASE_TAG_POINT_TO_57cd795; HOSTED_FORMAT_AND_LINUX_TESTS_PASSED; HOSTED_CLIPPY_FAILED_NEEDLESS_BOOL_IN_ADAPTER_UPDATE; WORKSPACE_SCAN_FOUND_AND_FIXED_FOUR_PLATFORM_CONDITIONAL_HELPERS; LOCAL_WINDOWS_RUST_1.100.1_FORMAT_1156_TESTS_CLIPPY_AND_RELEASE_BUILD_PASSED; CORRECTED_SOURCE_NOT_YET_PUSHED; NO_V5.0.3_PUBLIC_ASSETS; SPEC-08_E2E_CODEX_DESKTOP_AND_TRUSTED_SANDBOX_ACCEPTANCE_PENDING; OTHER_PROVIDER_DEVELOPMENT_DEFERRED",
-  "nextAction": "Push the remaining three verified symlink/reparse helper fixes to main, retarget the unpublished v5.0.3 tag to the exact commit, wait for fresh hosted CI and release success, and verify public assets before updating downloadable-release claims.",
+  "currentPhase": "v5.0.3-release-published-spec08-acceptance-pending",
+  "currentPhaseStatus": "V5.0.3_PUBLIC_AND_LATEST; SOURCE_TAG_COMMIT_C33E548; RELEASE_WORKFLOW_46160906367_PASSED_ALL_GATES; NINE_AUTHENTICATED_WINDOWS_LINUX_ASSETS; OFFICIAL_WINDOWS_DOWNLOAD_SHA256_AND_VERSION_VERIFIED; MAIN_CI_FORMAT_CLIPPY_AND_LINUX_PASSED; WINDOWS_NATIVE_TESTS_IN_PROGRESS_AT_LAST_CHECK; SPEC-08_CODEX_DESKTOP_E2E_AND_TRUSTED_SANDBOX_ACCEPTANCE_PENDING; OTHER_PROVIDER_DEVELOPMENT_DEFERRED",
+  "nextAction": "Run Codex SPEC-08 end-to-end acceptance on a representative project and verify the trusted OS sandbox; keep SPEC-08 open until both pass.",
   "currentRoadmap": {
-    "verifiedMainSha": "57cd795aba240cee8f0dc2d95333d4f4c814b076",
+    "verifiedMainSha": "c33e54898616e9b65253dce8ae9c6563433c4b35",
     "specs01Through05": "completed_and_merged",
     "spec06": {
       "status": "not_started",
@@ -36,12 +36,12 @@
     "spec08": {
       "status": "in_progress",
       "activeChild": "SPEC-08-05",
-      "activeChildLocalState": "SPEC-08-01_through_08-05_source_on_main_and_v5.0.2_released; SPEC-08 remains open pending representative-project end-to-end acceptance, automatic continuation verification, and trusted OS sandbox",
+      "activeChildLocalState": "SPEC-08 source is included in v5.0.3; SPEC-08 remains open pending representative-project end-to-end acceptance, automatic continuation verification, and trusted OS sandbox",
       "executionDependency": "SPEC-08-05",
       "activeChildVerification": {
         "platform": "Windows and Linux hosted CI",
         "format": "passed",
-        "workspaceTests": "Windows local PowerShell 7 full suite and hosted Linux/Windows native suites passed; local 117 targets; 0 failed; 4 ignored",
+        "workspaceTests": "Windows local PowerShell 7 full suite passed (117 targets; 0 failed; 4 ignored); hosted Linux native suite passed; hosted Windows native suite was in progress at last check; release workflow exact-source verification passed",
         "clippy": "passed with warnings denied",
         "focusedSafetyUnit": "13 passed",
         "focusedSafetyIntegration": "11 passed",
@@ -50,7 +50,7 @@
         "focusedSecurityAuditCli": "12 passed",
         "checkpointFileBoundsRegressions": "2 passed; oversized checkpoint input and conflicting artifact reads are bounded",
         "preparePacketSecurityAudit": "security audit contract passed; PreparePacket CLI suite 9 passed in 122.76 seconds",
-        "linuxAcceptance": "hosted Linux native suite passed in CI run 40864426884; real-project SPEC-08 end-to-end acceptance remains pending",
+        "linuxAcceptance": "hosted Linux native suite passed in CI run 46160906267; real-project SPEC-08 end-to-end acceptance remains pending",
         "phaseByPhaseInterruptionAcceptance": "Windows checkpoint assessment verified at 0-6 saved phase receipts in separate CLI processes; phase, coverage, finding, repeatability, and non-mutation assertions pass; hosted Linux and Windows suites passed; automatic continuation and real-project end-to-end acceptance remain pending"
       },
       "completedChildren": ["SPEC-08-01", "SPEC-08-02"],
@@ -2249,16 +2249,16 @@
     "docs/architecture/CONTEXT_COMPILER.md"
   ],
   "publishedRelease": {
-    "version": "5.0.2",
-    "commit": "75d7ecc59d69631f2a6c213b7196e1a2ed525e09",
-    "tag": "v5.0.2",
-    "workflowRun": 40868342649,
-    "title": "Baron Engine v5.0.2",
+    "version": "5.0.3",
+    "commit": "c33e54898616e9b65253dce8ae9c6563433c4b35",
+    "tag": "v5.0.3",
+    "workflowRun": 46160906367,
+    "title": "Baron Engine v5.0.3",
     "assetCount": 9,
     "targets": [
       "x86_64-pc-windows-msvc",
       "x86_64-unknown-linux-gnu"
     ],
-    "url": "https://github.com/thienty1207/Baron-Engine/releases/tag/v5.0.2"
+    "url": "https://github.com/thienty1207/Baron-Engine/releases/tag/v5.0.3"
   }
 }

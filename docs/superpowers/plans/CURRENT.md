@@ -4,31 +4,28 @@
 > all checkpoints and phase snapshots after it are historical records and must
 > not override these facts or the checked-out source.
 
-## Current task — Codex security-audit remediation enablement (2026-11-28)
+## Current task — Baron Engine v5.0.3 published; SPEC-08 acceptance pending (2026-11-28)
 
 - User priority is Codex and Baron security-audit. New Claude, VS Code, and
   OpenCode adapter work is deferred; stable released Codex/Claude behavior
   remains intact.
-- GitHub main and the pre-release `v5.0.3` tag are currently at
-  `57cd795aba240cee8f0dc2d95333d4f4c814b076`; the public downloadable release
-  remains v5.0.2. The local v5.0.3 candidate has three Clippy compatibility
-  corrections not yet pushed. SPEC-08 implementation is present, but
-  representative-project end-to-end acceptance and trusted sandbox
-  verification remain open.
-- Publication checkpoint: main and the pre-release `v5.0.3` tag now point to
-  `57cd795aba240cee8f0dc2d95333d4f4c814b076`. Hosted CI run
-  [46159291317](https://github.com/thienty1207/Baron-Engine/actions/runs/46159291317)
-  passed format and Linux tests but failed Clippy on the same
-  `needless_bool` pattern in `baron-adapters/src/update.rs`; Windows tests were
-  still running. Release run
-  [46159291082](https://github.com/thienty1207/Baron-Engine/actions/runs/46159291082)
-  failed before publication. No v5.0.3 release/assets are public. A full source
-  scan found and fixed the same platform-conditional helper in
-  `code_graph.rs`, `baron-adapters/src/update.rs`,
-  `baron-cli/src/self_update.rs`, and `baron-cli/src/update_transaction.rs`.
-  Windows Rust 1.100.1 format, all 117 workspace test targets (1156 passed,
-  0 failed, 4 ignored), warnings-denied Clippy, and release build/version smoke
-  (`baron 5.0.3`) pass locally. Hosted Clippy must verify the corrected source.
+- GitHub `main` source commit and annotated tag `v5.0.3` are
+  `c33e54898616e9b65253dce8ae9c6563433c4b35`. Public GitHub Release
+  [v5.0.3](https://github.com/thienty1207/Baron-Engine/releases/tag/v5.0.3)
+  is stable/latest and contains nine authenticated Windows x64/Linux x64
+  assets. Release workflow
+  [46160906367](https://github.com/thienty1207/Baron-Engine/actions/runs/46160906367)
+  passed all six jobs. Main CI run
+  [46160906267](https://github.com/thienty1207/Baron-Engine/actions/runs/46160906267)
+  passed Format/Clippy and Linux native tests; Windows native tests were still
+  in progress at the last status check.
+- Downloaded the official Windows x64 executable, checked its SHA-256 against
+  the release `SHA256SUMS`, and ran it successfully: `baron 5.0.3`;
+  SHA-256 `e0548a83b96e90d972cd85ee0bc4142d800746a7db7e5affaa88373f24765d1e`.
+- SPEC-08 implementation is present, but representative-project end-to-end
+  audit/remediation acceptance, real Codex Desktop acceptance, and trusted OS
+  sandbox verification remain open. This release does not claim 100% E2E
+  security acceptance.
 - Confirmed gap fixed: Prepare now authorizes a narrow source edit only when
   mutation is allowed and there are no blockers. Codex instructions and the
   canonical skill keep this separate from target execution, trusted evidence,
@@ -49,15 +46,11 @@
 - Worktree/branch: `codex/codex-security-audit-focus`, based on origin/main.
   No user project or Vault content, provider credentials, or other dirty
   worktree has been touched.
-- Release request: publish the fully verified v5.0.3 source to main and run
-  the immutable release workflow. The workflow must pass before downloads can
-  be claimed available.
-- Current source working tree is based on main; Cargo workspace and
-  certification target are 5.0.3. Public README and release instructions
-  accurately keep v5.0.2 as downloadable until the release workflow completes.
-- Next action: push all three helper corrections to main, retarget the
-  unpublished pre-release v5.0.3 tag to that exact commit, then verify fresh CI
-  and signed assets before claiming availability.
+- Release publication is complete. The docs-only follow-up should keep README,
+  release guide, machine-readable status, and this handoff aligned to v5.0.3.
+- Next product acceptance action: use Codex on a representative project for the
+  SPEC-08 end-to-end audit/remediation flow and verify the trusted OS sandbox;
+  keep SPEC-08 open until both pass.
 - Plan: [Codex Security Audit Enablement](2026-11-28-codex-security-audit-enablement.md).
 
 ## Historical source, active work, and release — 2026-10-29

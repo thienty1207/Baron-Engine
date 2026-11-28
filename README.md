@@ -17,9 +17,10 @@ the same project is opened from either supported tool. The adapters provide the
 host-native files and hooks; they do not own a second workflow or memory
 system.
 
-Current source version: `5.0.3` (release candidate until GitHub publication completes).
-Current stable and downloadable release:
-[`Baron Engine v5.0.2`](https://github.com/thienty1207/Baron-Engine/releases/tag/v5.0.2).
+Current source version: `5.0.3` (latest stable and downloadable release).
+[`Baron Engine v5.0.3`](https://github.com/thienty1207/Baron-Engine/releases/tag/v5.0.3)
+is the latest public release, built from source commit
+`c33e54898616e9b65253dce8ae9c6563433c4b35`.
 
 For development continuation, read the
 [canonical handoff](docs/superpowers/plans/CURRENT.md) first. The
@@ -64,13 +65,14 @@ curl -fsSL https://github.com/thienty1207/Baron-Engine/releases/latest/download/
 baron --version
 ```
 
-The currently downloadable installer reports `baron 5.0.2`. Installers authenticate the detached
-release manifest, then verify the archive checksum
-and the staged binary version before replacing an existing executable. See the
+The currently downloadable installer reports `baron 5.0.3`. Installers authenticate
+the detached release manifest, then verify the archive checksum and the staged
+binary version before replacing an existing executable. See the
 [release guide](docs/RELEASE.md) for rollback and offline installation.
 
-The current v5.0.2 release publishes Windows x64 and Linux x64 artifacts. macOS is
-outside this release matrix.
+The v5.0.3 release publishes nine authenticated assets for Windows x64 and
+Linux x64. macOS is outside this release matrix. The release's Windows binary
+was downloaded and verified against `SHA256SUMS`; it reports `baron 5.0.3`.
 
 The official release assets are authenticated by the detached Ed25519
 `ReleaseManifestV1` signature for key `baron-release-2026` (fingerprint

@@ -1,45 +1,43 @@
 # Baron Build Status
 
-## Codex security-audit — source fix implemented; acceptance pending (2026-11-28)
+## Baron Engine v5.0.3 — released; SPEC-08 acceptance pending (2026-11-28)
 
 User requested that current implementation focus on Codex and security-audit.
 New Claude, VS Code Copilot, and OpenCode adapter development is deferred;
 released Codex and Claude support remain unchanged.
 
-The isolated candidate was based on GitHub main
-`e25571301c7ce4a5a892e0ed51738b27eef4c9aa`, stable v5.0.2. The Codex Prepare
-packet now allows a narrow source edit only when mutation is authorized and no
-blocker remains. The Codex instructions and canonical skill separate that
-permission from target-code execution and security-gate closure.
+Baron Engine `5.0.3` is the latest stable and downloadable release. The public
+release source is commit `c33e54898616e9b65253dce8ae9c6563433c4b35`, tagged
+`v5.0.3`. GitHub Release workflow
+[46160906367](https://github.com/thienty1207/Baron-Engine/actions/runs/46160906367)
+passed exact-source verification, full workspace tests and Clippy, Graphify
+certification, Windows/Linux release builds, and signed release promotion.
+The release has nine assets for Windows x64 and Linux x64. Main CI run
+[46160906267](https://github.com/thienty1207/Baron-Engine/actions/runs/46160906267)
+passed Format/Clippy and Linux tests; Windows native tests were still running
+at the last status check. Independent public download verification fetched the
+Windows executable, matched its SHA-256 against `SHA256SUMS`, and ran it; it
+reported `baron 5.0.3`.
 
-The source candidate is version 5.0.3. GitHub still serves v5.0.2
-until the exact-main release workflow builds, signs, verifies, and publishes
-the v5.0.3 Windows/Linux assets.
+The release contains the full shipped v5.0.3 product source and assets. SPEC-08
+remains **OPEN**: real Codex Desktop acceptance, representative-project
+end-to-end security audit/remediation, and trusted OS sandbox verification are
+still pending. Do not claim SPEC-08 or end-to-end security acceptance is
+complete.
 
-Publication attempt: GitHub main and the pre-release `v5.0.3` tag point to
-`57cd795aba240cee8f0dc2d95333d4f4c814b076`. CI run
-[46159291317](https://github.com/thienty1207/Baron-Engine/actions/runs/46159291317)
-passed format and Linux tests but Clippy failed on a second
-`needless_bool` helper in `baron-adapters/src/update.rs`. Release run
-[46159291082](https://github.com/thienty1207/Baron-Engine/actions/runs/46159291082)
-failed before publication. A workspace scan found the same platform-specific
-helper in Core, adapters, and two CLI modules; all four locations are now
-corrected. Windows Rust 1.100.1 formatting, all 117 workspace test targets
-(1156 passed, 0 failed, 4 ignored), warnings-denied Clippy, and release build
-and version smoke pass locally. The corrected source has not yet been pushed.
-No v5.0.3 assets are public; hosted Clippy and a fresh release workflow must
-pass before advertising v5.0.3 as downloadable.
+The Codex Prepare packet permits a narrow source edit only when mutation is
+authorized and no blocker remains. Codex instructions and the canonical skill
+separate that permission from target-code execution and security-gate closure.
+Other provider development remains deferred; released Codex and Claude support
+are preserved.
 
-Verification passed: `cargo fmt --all -- --check`,
-`cargo test --workspace --all-targets --no-fail-fast -j 2`, and
-`cargo clippy --workspace --all-targets -- -D warnings`. Focused Codex Prepare,
-projection, and security-audit suites passed as well. The first full test run
-used a stale machine Vault path left at the temporary certification Vault; the
-machine default was restored to `D:\Working\Baron-Vault`, and the complete
-suite then passed with an isolated `BARON_HOME`. SPEC-08 remains open:
-real Codex Desktop acceptance, representative-project end-to-end audit, and
-trusted OS sandbox verification are still pending. No claim of 100% support is
-made.
+Local verification passed with Rust 1.100.1: format, all 117 workspace test
+targets (1156 passed, 0 failed, 4 ignored), warnings-denied Clippy, and the
+locked release build/version smoke. The official downloaded Windows binary
+SHA-256 is
+`e0548a83b96e90d972cd85ee0bc4142d800746a7db7e5affaa88373f24765d1e`.
+
+Stable source release: `v5.0.3`.
 
 ## Historical status — v5.0.2 stable before the v5.0.3 candidate (2026-10-29)
 

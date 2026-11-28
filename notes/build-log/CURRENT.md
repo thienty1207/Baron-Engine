@@ -1,10 +1,11 @@
 # Current Build Note
 
-## Codex security-audit v5.0.3 release — Clippy repair (2026-11-28)
+## Codex security-audit v5.0.3 public release (2026-11-28)
 
-- Base is GitHub main `e25571301c7ce4a5a892e0ed51738b27eef4c9aa`, currently
-  downloadable at v5.0.2. Cargo workspace and certification target are bumped
-  to v5.0.3; exact-main publication is pending.
+- Published source/tag: `c33e54898616e9b65253dce8ae9c6563433c4b35` / `v5.0.3`.
+  GitHub Release
+  [v5.0.3](https://github.com/thienty1207/Baron-Engine/releases/tag/v5.0.3)
+  is public/latest with nine authenticated Windows x64/Linux x64 assets.
 - Prepare now authorizes a narrow source edit only for a change-authorized
   operation with no blockers. Read-only and intent-blocked operations remain
   non-mutating. Codex startup instructions and the canonical skill separate
@@ -23,9 +24,14 @@
 - Real Codex Desktop acceptance, representative-project end-to-end audit, and
   trusted OS sandbox verification remain pending. Do not claim 100% support or
   SPEC-08 complete.
-- The first source/tag push reached GitHub, but signed assets and public
-  v5.0.3 release remain pending until the full release gates pass. The corrected
-  source is not yet pushed.
+- Release workflow
+  [46160906367](https://github.com/thienty1207/Baron-Engine/actions/runs/46160906367)
+  passed exact-source checks, full workspace tests/Clippy, Graphify
+  certification, Windows/Linux release builds, and immutable signed promotion.
+  Main CI run
+  [46160906267](https://github.com/thienty1207/Baron-Engine/actions/runs/46160906267)
+  passed Format/Clippy and Linux tests; Windows native tests were still
+  running at last check.
 - The first hosted attempt pushed source/tag `1d591c46f7cbb23321fa37ce79ac9c57836e2cf4`.
   CI run `46156679215` found `needless_bool` in `code_graph.rs`. After that
   correction, run `46159291317` found the same pattern in the adapter helper;
@@ -38,9 +44,12 @@
   tests passed (117 targets, 1156 passed, 0 failed, 4 ignored); warnings-denied
   Clippy passed; locked release build passed and `baron --version` prints
   `baron 5.0.3`.
-- Corrected source is not yet on GitHub. Next: push the remaining three helper
-  corrections to main, move the unpublished `v5.0.3` tag to the exact commit, and require
-  fresh hosted Linux/Windows CI and release gates before announcing downloads.
+- Downloaded the official Windows x64 executable and matched SHA-256 with the
+  signed-release-associated `SHA256SUMS`; running the downloaded executable
+  printed `baron 5.0.3`. Digest:
+  `e0548a83b96e90d972cd85ee0bc4142d800746a7db7e5affaa88373f24765d1e`.
+- SPEC-08 remains open pending real Codex Desktop and representative-project
+  E2E audit/remediation acceptance plus trusted OS sandbox verification.
 - `cargo build --release --locked -p baron-cli`: passed; binary reports
   `baron 5.0.3`.
 - `baron certify run <temporary-repo> --vault <temporary-vault> --profile
