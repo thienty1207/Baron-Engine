@@ -9,10 +9,23 @@
 - User priority is Codex and Baron security-audit. New Claude, VS Code, and
   OpenCode adapter work is deferred; stable released Codex/Claude behavior
   remains intact.
-- GitHub main is `e25571301c7ce4a5a892e0ed51738b27eef4c9aa`, stable and
-  downloadable at v5.0.2. A tested v5.0.3 source candidate is ready for
-  publication. SPEC-08 implementation is present, but representative-project
-  end-to-end acceptance and trusted sandbox verification remain open.
+- GitHub main and the pre-release `v5.0.3` tag are currently at
+  `1d591c46f7cbb23321fa37ce79ac9c57836e2cf4`; the public downloadable release
+  remains v5.0.2. The local v5.0.3 candidate has a small Clippy compatibility
+  correction not yet pushed. SPEC-08 implementation is present, but
+  representative-project end-to-end acceptance and trusted sandbox
+  verification remain open.
+- Publication checkpoint: main and the pre-release `v5.0.3` tag now point to
+  `1d591c46f7cbb23321fa37ce79ac9c57836e2cf4`. GitHub CI run
+  [46156679215](https://github.com/thienty1207/Baron-Engine/actions/runs/46156679215)
+  passed format but failed Clippy on hosted Rust 1.100.1
+  (`needless_bool` in `code_graph.rs`). Release run
+  [46156679045](https://github.com/thienty1207/Baron-Engine/actions/runs/46156679045)
+  failed before publication; no v5.0.3 release/assets are public. The local
+  platform-specific fix passed Windows Rust 1.100.1 format, all 117 workspace
+  test targets (1156 passed, 0 failed, 4 ignored), Clippy with warnings denied,
+  and release build/version smoke (`baron 5.0.3`). Hosted Linux Clippy still
+  must verify the corrected source.
 - Confirmed gap fixed: Prepare now authorizes a narrow source edit only when
   mutation is allowed and there are no blockers. Codex instructions and the
   canonical skill keep this separate from target execution, trusted evidence,
@@ -33,14 +46,15 @@
 - Worktree/branch: `codex/codex-security-audit-focus`, based on origin/main.
   No user project or Vault content, provider credentials, or other dirty
   worktree has been touched.
-- Release request: bump to v5.0.3, publish the tested source to main, and run
+- Release request: publish the fully verified v5.0.3 source to main and run
   the immutable release workflow. The workflow must pass before downloads can
   be claimed available.
 - Current source working tree is based on main; Cargo workspace and
   certification target are 5.0.3. Public README and release instructions
   accurately keep v5.0.2 as downloadable until the release workflow completes.
-- Next action: commit and push main, tag the exact main SHA, wait for the
-  immutable release workflow, then sync public-download docs after assets pass.
+- Next action: push the corrected source to main, retarget the unpublished
+  pre-release v5.0.3 tag to that exact commit, then verify fresh CI and signed
+  assets before claiming availability.
 - Plan: [Codex Security Audit Enablement](2026-11-28-codex-security-audit-enablement.md).
 
 ## Historical source, active work, and release — 2026-10-29

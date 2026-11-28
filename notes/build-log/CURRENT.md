@@ -1,6 +1,6 @@
 # Current Build Note
 
-## Codex security-audit v5.0.3 release — in progress (2026-11-28)
+## Codex security-audit v5.0.3 release — Clippy repair (2026-11-28)
 
 - Base is GitHub main `e25571301c7ce4a5a892e0ed51738b27eef4c9aa`, currently
   downloadable at v5.0.2. Cargo workspace and certification target are bumped
@@ -23,8 +23,24 @@
 - Real Codex Desktop acceptance, representative-project end-to-end audit, and
   trusted OS sandbox verification remain pending. Do not claim 100% support or
   SPEC-08 complete.
-- GitHub main push, v5.0.3 tag, signed assets, and public release are pending
-  until the full release gates pass.
+- The first source/tag push reached GitHub, but signed assets and public
+  v5.0.3 release remain pending until the full release gates pass. The corrected
+  source is not yet pushed.
+- The first hosted attempt pushed source/tag `1d591c46f7cbb23321fa37ce79ac9c57836e2cf4`.
+  CI run `46156679215` passed format but failed Clippy on hosted Rust 1.100.1
+  (`needless_bool` in `code_graph.rs`). Release run `46156679045` failed before
+  publication; no public v5.0.3 assets exist.
+- Root cause: on non-Windows, the helper returned `true` for symlinks and then
+  fell through to `Ok(false)`, which Clippy 1.100.1 rejects as needless bool.
+  The fix keeps Windows symlink/reparse detection intact and directly returns
+  `metadata.file_type().is_symlink()` on other platforms.
+- Reverified locally with Rust 1.100.1 on Windows: format passed; full workspace
+  tests passed (117 targets, 1156 passed, 0 failed, 4 ignored); warnings-denied
+  Clippy passed; locked release build passed and `baron --version` prints
+  `baron 5.0.3`.
+- Corrected source is not yet on GitHub. Next: push the verified commit to main,
+  move the unpublished `v5.0.3` tag to the exact commit, and require fresh hosted
+  Linux/Windows CI and release gates before announcing downloadable assets.
 - `cargo build --release --locked -p baron-cli`: passed; binary reports
   `baron 5.0.3`.
 - `baron certify run <temporary-repo> --vault <temporary-vault> --profile

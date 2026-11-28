@@ -7,9 +7,9 @@
   "candidateSourceBranch": "codex/codex-security-audit-focus",
   "candidateSourceCommit": null,
   "hostedCiRun": {
-    "id": 40864426884,
-    "statusAtLastCheck": "completed_success",
-    "url": "https://github.com/thienty1207/Baron-Engine/actions/runs/40864426884"
+    "id": 46156679215,
+    "statusAtLastCheck": "completed_failure_clippy_needless_bool",
+    "url": "https://github.com/thienty1207/Baron-Engine/actions/runs/46156679215"
   },
   "releasePromotionStatus": "immutable_release_published",
   "stableReleaseCompletionPercent": 100,
@@ -23,10 +23,10 @@
   ],
   "remainingPhaseCount": 0,
   "currentPhase": "codex-security-audit-source-edit-vs-execution-gate",
-  "currentPhaseStatus": "V5.0.3_RELEASE_CANDIDATE_READY_FOR_PUBLICATION; CODEX_SOURCE_EDIT_POLICY_IMPLEMENTED; POST_BUMP_WORKSPACE_TESTS_AND_CLIPPY_PASSED; SPEC-08_E2E_CODEX_DESKTOP_AND_TRUSTED_SANDBOX_ACCEPTANCE_PENDING; OTHER_PROVIDER_DEVELOPMENT_DEFERRED",
-  "nextAction": "Commit and push the tested v5.0.3 source to main, tag the exact main commit, wait for signed Windows/Linux release workflow success, and verify the published assets.",
+  "currentPhaseStatus": "V5.0.3_PUBLICATION_REPAIR; MAIN_AND_PRE_RELEASE_TAG_POINT_TO_1d591c4; HOSTED_FORMAT_PASSED; FIRST_HOSTED_CLIPPY_FAILED_NEEDLESS_BOOL_IN_CODE_GRAPH; LOCAL_WINDOWS_RUST_1.100.1_FORMAT_1156_TESTS_CLIPPY_AND_RELEASE_BUILD_PASSED; CORRECTED_SOURCE_NOT_YET_PUSHED; NO_V5.0.3_PUBLIC_ASSETS; SPEC-08_E2E_CODEX_DESKTOP_AND_TRUSTED_SANDBOX_ACCEPTANCE_PENDING; OTHER_PROVIDER_DEVELOPMENT_DEFERRED",
+  "nextAction": "Push the locally verified Clippy correction to main, retarget the unpublished v5.0.3 pre-release tag to that exact commit, wait for fresh hosted CI and release success, and verify the public assets before updating downloadable-release claims.",
   "currentRoadmap": {
-    "verifiedMainSha": "e25571301c7ce4a5a892e0ed51738b27eef4c9aa",
+    "verifiedMainSha": "1d591c46f7cbb23321fa37ce79ac9c57836e2cf4",
     "specs01Through05": "completed_and_merged",
     "spec06": {
       "status": "not_started",

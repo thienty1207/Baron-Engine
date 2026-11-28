@@ -6,7 +6,7 @@ User requested that current implementation focus on Codex and security-audit.
 New Claude, VS Code Copilot, and OpenCode adapter development is deferred;
 released Codex and Claude support remain unchanged.
 
-The isolated candidate is based on GitHub main
+The isolated candidate was based on GitHub main
 `e25571301c7ce4a5a892e0ed51738b27eef4c9aa`, stable v5.0.2. The Codex Prepare
 packet now allows a narrow source edit only when mutation is authorized and no
 blocker remains. The Codex instructions and canonical skill separate that
@@ -15,6 +15,19 @@ permission from target-code execution and security-gate closure.
 The source candidate is version 5.0.3. GitHub still serves v5.0.2
 until the exact-main release workflow builds, signs, verifies, and publishes
 the v5.0.3 Windows/Linux assets.
+
+Publication attempt: GitHub main and the pre-release `v5.0.3` tag point to
+`1d591c46f7cbb23321fa37ce79ac9c57836e2cf4`. CI run
+[46156679215](https://github.com/thienty1207/Baron-Engine/actions/runs/46156679215)
+passed formatting but Clippy failed on `needless_bool` in `code_graph.rs`.
+Release run
+[46156679045](https://github.com/thienty1207/Baron-Engine/actions/runs/46156679045)
+failed before publication. A platform-specific fix now passes Windows Rust
+1.100.1 formatting, all 117 workspace test targets (1156 passed, 0 failed,
+4 ignored), warnings-denied Clippy, and the release build/version smoke.
+The corrected commit and tag have not yet been pushed. No v5.0.3 assets are
+public; hosted Linux Clippy and the fresh release workflow must pass before
+advertising v5.0.3 as downloadable.
 
 Verification passed: `cargo fmt --all -- --check`,
 `cargo test --workspace --all-targets --no-fail-fast -j 2`, and

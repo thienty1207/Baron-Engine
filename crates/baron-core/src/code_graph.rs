@@ -889,17 +889,16 @@ fn validate_existing_ancestors_within_repo(repo_root: &Path, candidate: &Path) -
 
 fn is_link_or_reparse_point(path: &Path) -> Result<bool> {
     let metadata = fs::symlink_metadata(path)?;
-    if metadata.file_type().is_symlink() {
-        return Ok(true);
-    }
     #[cfg(windows)]
     {
         use std::os::windows::fs::MetadataExt;
 
-        Ok(metadata.file_attributes() & 0x0400 != 0)
+        Ok(metadata.file_type().is_symlink() || metadata.file_attributes() & 0x0400 != 0)
     }
     #[cfg(not(windows))]
-    Ok(false)
+    {
+        Ok(metadata.file_type().is_symlink())
+    }
 }
 
 fn is_skipped_source_path(path: &Path) -> bool {
