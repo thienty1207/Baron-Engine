@@ -1,5 +1,17 @@
 # Changelog
 
+## 5.0.3 - 2026-11-28
+
+- Enable Codex to apply a narrow source fix for an independently confirmed,
+  in-scope security-audit finding when the current task has change authority
+  and no Prepare blocker.
+- Keep target builds, tests, scanners, fixtures, scripts, trusted gate evidence,
+  and finding closure separate from source-edit authority. SPEC-08 remains
+  **OPEN** pending representative-project end-to-end acceptance and trusted
+  OS sandbox verification.
+- Publish signed Windows x64 and Linux x64 release assets through the exact-main
+  release workflow.
+
 ## 5.0.2 - 2026-10-29
 
 - Add the Baron security-audit workflow foundation: bounded coverage for seven

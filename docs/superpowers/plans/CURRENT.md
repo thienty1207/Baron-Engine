@@ -4,7 +4,46 @@
 > all checkpoints and phase snapshots after it are historical records and must
 > not override these facts or the checked-out source.
 
-## Current source, active work, and release — 2026-10-29
+## Current task — Codex security-audit remediation enablement (2026-11-28)
+
+- User priority is Codex and Baron security-audit. New Claude, VS Code, and
+  OpenCode adapter work is deferred; stable released Codex/Claude behavior
+  remains intact.
+- GitHub main is `e25571301c7ce4a5a892e0ed51738b27eef4c9aa`, stable and
+  downloadable at v5.0.2. A tested v5.0.3 source candidate is ready for
+  publication. SPEC-08 implementation is present, but representative-project
+  end-to-end acceptance and trusted sandbox verification remain open.
+- Confirmed gap fixed: Prepare now authorizes a narrow source edit only when
+  mutation is allowed and there are no blockers. Codex instructions and the
+  canonical skill keep this separate from target execution, trusted evidence,
+  proof/trace, and finding closure.
+- Verification passed in the isolated worktree: `cargo fmt --all -- --check`,
+  `cargo test --workspace --all-targets --no-fail-fast -j 2`, and
+  `cargo clippy --workspace --all-targets -- -D warnings`; the full workspace
+  suite ran with an isolated `BARON_HOME` after restoring the machine Vault
+  setting. Focused Codex and security-audit suites also passed.
+- Cargo workspace and lockfile now resolve all Baron crates as 5.0.3. The
+  Windows release binary built successfully and prints `baron 5.0.3`. Release
+  certification passed all nine checks against a disposable Codex-initialized
+  copy of this source and a temporary Vault. The post-bump full suite and
+  warnings-denied Clippy passed before publication.
+- Real Codex Desktop acceptance, representative-project end-to-end audit, and
+  trusted OS sandbox verification remain pending. SPEC-08 remains open; this
+  release does not claim 100% E2E acceptance.
+- Worktree/branch: `codex/codex-security-audit-focus`, based on origin/main.
+  No user project or Vault content, provider credentials, or other dirty
+  worktree has been touched.
+- Release request: bump to v5.0.3, publish the tested source to main, and run
+  the immutable release workflow. The workflow must pass before downloads can
+  be claimed available.
+- Current source working tree is based on main; Cargo workspace and
+  certification target are 5.0.3. Public README and release instructions
+  accurately keep v5.0.2 as downloadable until the release workflow completes.
+- Next action: commit and push main, tag the exact main SHA, wait for the
+  immutable release workflow, then sync public-download docs after assets pass.
+- Plan: [Codex Security Audit Enablement](2026-11-28-codex-security-audit-enablement.md).
+
+## Historical source, active work, and release — 2026-10-29
 
 - Current stable and downloadable source is Baron Engine `5.0.2`. Release
   commit `75d7ecc59d69631f2a6c213b7196e1a2ed525e09` is on `main`; annotated

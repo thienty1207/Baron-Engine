@@ -128,6 +128,9 @@ fn prepare_emits_bounded_security_audit_plan_without_claiming_execution() {
     let typescript_packet = packet(run_prepare(&repo, "codex", payload));
     let security_audit = &typescript_packet["security_audit"];
 
+    assert_eq!(typescript_packet["authority"]["classification"], "change");
+    assert_eq!(typescript_packet["authority"]["mutation_allowed"], true);
+    assert!(typescript_packet["blockers"].as_array().unwrap().is_empty());
     assert_eq!(security_audit["execution_status"], "not_run");
     assert_eq!(security_audit["checks_run"], json!([]));
     assert_eq!(security_audit["audit_mode"], "focused");
@@ -197,7 +200,7 @@ fn prepare_emits_bounded_security_audit_plan_without_claiming_execution() {
     );
     assert_eq!(
         security_audit["remediation_policy"]["auto_fix_authorized"],
-        false
+        true
     );
     assert_eq!(
         security_audit["remediation_policy"]["closure_authorized"],
@@ -495,6 +498,72 @@ fn prepare_discovers_all_languages_in_a_mixed_monorepo() {
         .unwrap()
         .iter()
         .any(|item| item == "audit_workflow_pending_spec_08_03"));
+}
+
+#[test]
+fn prepare_keeps_codex_security_audit_read_only_without_change_authority() {
+    let temp = tempdir().unwrap();
+    let repo = temp.path().join("prepare-security-audit-read-only");
+    let vault = temp.path().join("Vault");
+    fs::create_dir_all(&repo).unwrap();
+    init(&repo, &vault, "--codex");
+
+    let packet = packet(run_prepare(
+        &repo,
+        "codex",
+        json!({
+            "schema_version": 1,
+            "task": "audit security vulnerabilities in src/api/users.ts and summarize findings",
+            "session_id": "security-audit-read-only-session",
+            "request_id": "security-audit-read-only-request"
+        }),
+    ));
+
+    assert_eq!(packet["authority"]["classification"], "read_only");
+    assert_eq!(packet["authority"]["mutation_allowed"], false);
+    assert_eq!(
+        packet["security_audit"]["remediation_policy"]["auto_fix_authorized"],
+        false
+    );
+    assert_eq!(
+        packet["security_audit"]["remediation_policy"]["closure_authorized"],
+        false
+    );
+    assert_eq!(
+        packet["security_audit"]["sandbox_readiness"]["execution_allowed"],
+        false
+    );
+}
+
+#[test]
+fn prepare_blocks_codex_security_fixes_until_required_intent_is_confirmed() {
+    let temp = tempdir().unwrap();
+    let repo = temp.path().join("prepare-security-audit-intent-blocked");
+    let vault = temp.path().join("Vault");
+    fs::create_dir_all(&repo).unwrap();
+    init(&repo, &vault, "--codex");
+
+    let packet = packet(run_prepare(
+        &repo,
+        "codex",
+        json!({
+            "schema_version": 1,
+            "task": "implement the authorization policy after deciding which policy we should use",
+            "session_id": "security-audit-intent-session",
+            "request_id": "security-audit-intent-request"
+        }),
+    ));
+
+    assert_eq!(packet["authority"]["mutation_allowed"], true);
+    assert!(packet["blockers"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .any(|blocker| blocker["code"] == "intent_confirmation_required"));
+    assert_eq!(
+        packet["security_audit"]["remediation_policy"]["auto_fix_authorized"],
+        false
+    );
 }
 
 #[test]

@@ -1,6 +1,42 @@
 # Current Build Note
 
-## Current checkpoint — v5.0.2 public release; SPEC-08 end-to-end acceptance open (2026-10-29)
+## Codex security-audit v5.0.3 release — in progress (2026-11-28)
+
+- Base is GitHub main `e25571301c7ce4a5a892e0ed51738b27eef4c9aa`, currently
+  downloadable at v5.0.2. Cargo workspace and certification target are bumped
+  to v5.0.3; exact-main publication is pending.
+- Prepare now authorizes a narrow source edit only for a change-authorized
+  operation with no blockers. Read-only and intent-blocked operations remain
+  non-mutating. Codex startup instructions and the canonical skill separate
+  source edits from target execution and closure.
+- Target builds/tests, fixtures, scanners, scripts, trusted gate evidence, and
+  verified closure remain blocked while the trusted OS sandbox is unverified.
+- Other provider development is deferred by the owner; stable released
+  Codex/Claude support remains unchanged. No user project/Vault or provider
+  credentials will be touched.
+- `cargo fmt --all -- --check`: passed.
+- `cargo test --workspace --all-targets --no-fail-fast -j 2`: passed (exit 0)
+  with `BARON_HOME` isolated to a temporary test profile.
+- `cargo clippy --workspace --all-targets -- -D warnings`: passed after the
+  5.0.3 version bump.
+- Focused Prepare, Codex projection, and security-audit suites: passed.
+- Real Codex Desktop acceptance, representative-project end-to-end audit, and
+  trusted OS sandbox verification remain pending. Do not claim 100% support or
+  SPEC-08 complete.
+- GitHub main push, v5.0.3 tag, signed assets, and public release are pending
+  until the full release gates pass.
+- `cargo build --release --locked -p baron-cli`: passed; binary reports
+  `baron 5.0.3`.
+- `baron certify run <temporary-repo> --vault <temporary-vault> --profile
+  release`: passed all nine certification checks on a disposable Codex-initialized
+  source copy; no user project or Vault was used.
+- Initial post-bump tests found that the machine default Vault pointed into
+  the temporary certification fixture. Restored `C:\Users\tytyb\.baron\config.toml`
+  to `D:\Working\Baron-Vault`; the full suite then passed in the isolated test
+  profile without using the user's Vault.
+- Plan: [Codex Security Audit Enablement](../../docs/superpowers/plans/2026-11-28-codex-security-audit-enablement.md).
+
+## Historical checkpoint — v5.0.2 public release (2026-10-29)
 
 Baron Engine `5.0.2` is the stable and downloadable release. Release source
 `75d7ecc59d69631f2a6c213b7196e1a2ed525e09` is on `main` and tagged `v5.0.2`.

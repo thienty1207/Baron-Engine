@@ -17,7 +17,7 @@ use crate::{
     capability::{registered_runtime_adapters, runtime_backend_report},
 };
 
-const TARGET_RELEASE: &str = "5.0.2";
+const TARGET_RELEASE: &str = "5.0.3";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]

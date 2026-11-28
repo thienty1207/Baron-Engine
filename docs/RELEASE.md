@@ -257,7 +257,7 @@ native archives from that exact SHA, verifies checksums and installer lifecycle,
 and then creates the immutable GitHub Release. Only the final promotion job has
 repository write permission. When the workflow finishes,
 `https://github.com/thienty1207/Baron-Engine/releases/latest` should point at
-the newly published version. It currently resolves to `v5.0.2`.
+the newly published version. It currently resolves to `v5.0.2` until the v5.0.3 workflow succeeds.
 
 Public smoke after the workflow:
 

@@ -292,8 +292,8 @@ pub struct PrepareSecurityAuditPlan {
     pub execution_status: String,
 }
 
-/// A bounded workflow projection. It describes policy but never records
-/// execution or authorizes target edits while the sandbox backend is unverified.
+/// A bounded workflow projection. It describes source-edit authority separately
+/// from permission to execute target-controlled code or close remediation.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct PrepareSecurityAuditRemediationPolicy {
     pub validator_command: String,
@@ -301,6 +301,8 @@ pub struct PrepareSecurityAuditRemediationPolicy {
     pub required_steps: Vec<String>,
     pub blocker: String,
     pub execution_status: String,
+    /// Allows a narrow source edit after a finding is independently confirmed.
+    /// This never authorizes target execution, a passing regression, or closure.
     pub auto_fix_authorized: bool,
     pub closure_authorized: bool,
 }
@@ -585,12 +587,14 @@ pub fn prepare(
     }
 
     let task_text = bounded(&request.task, PREPARE_MAX_OUTPUT_CONTEXT_CHARS);
+    let remediation_edit_authorized = authority.mutation_allowed && blockers.is_empty();
     let security_audit = prepare_security_audit_plan(
         &repo_root,
         &request.task,
         work_shape.risk,
         &route,
         &operation,
+        remediation_edit_authorized,
     );
     let selected_skills = route
         .selected_skills
@@ -698,6 +702,7 @@ fn prepare_security_audit_plan(
     risk: RiskLane,
     route: &crate::control_plane::RouteReport,
     operation: &OperationContext,
+    remediation_edit_authorized: bool,
 ) -> Option<PrepareSecurityAuditPlan> {
     if !route
         .selected_skills
@@ -806,6 +811,10 @@ fn prepare_security_audit_plan(
         })
         .map(|attack_class| attack_class.to_string())
         .collect();
+    let remediation_policy = PrepareSecurityAuditRemediationPolicy {
+        auto_fix_authorized: remediation_edit_authorized,
+        ..PrepareSecurityAuditRemediationPolicy::default()
+    };
     Some(PrepareSecurityAuditPlan {
         audit_mode: audit_mode.as_str().to_string(),
         workflow_schema_version: SECURITY_AUDIT_WORKFLOW_SCHEMA_VERSION,
@@ -815,7 +824,7 @@ fn prepare_security_audit_plan(
             .collect(),
         minimum_candidate_verifiers: audit_mode.minimum_candidate_verifiers(),
         validator_command: "baron security-audit validate-run".to_string(),
-        remediation_policy: PrepareSecurityAuditRemediationPolicy::default(),
+        remediation_policy,
         sandbox_readiness,
         planned_lifecycle_surfaces: SECURITY_AUDIT_LIFECYCLE_SURFACES
             .iter()
@@ -1197,6 +1206,7 @@ mod security_audit_plan_tests {
             RiskLane::Medium,
             &route,
             &security_audit_operation(),
+            false,
         )
         .unwrap();
 
@@ -1212,6 +1222,31 @@ mod security_audit_plan_tests {
     }
 
     #[test]
+    fn plan_separates_authorized_source_fix_from_sandboxed_execution_and_closure() {
+        let temp = tempdir().unwrap();
+        let route = selected_route(true, vec!["src/AuthController.java".to_string()]);
+
+        let plan = prepare_security_audit_plan(
+            temp.path(),
+            "implement request validation",
+            RiskLane::Medium,
+            &route,
+            &security_audit_operation(),
+            true,
+        )
+        .unwrap();
+
+        assert!(plan.remediation_policy.auto_fix_authorized);
+        assert!(!plan.remediation_policy.closure_authorized);
+        assert_eq!(plan.remediation_policy.execution_status, "not_run");
+        assert_eq!(
+            plan.remediation_policy.blocker,
+            "sandbox_backend_unverified"
+        );
+        assert!(!plan.sandbox_readiness.execution_allowed);
+    }
+
+    #[test]
     fn plan_keeps_build_manifest_scope_and_language_evidence() {
         let temp = tempdir().unwrap();
         let route = selected_route(false, Vec::new());
@@ -1222,6 +1257,7 @@ mod security_audit_plan_tests {
             RiskLane::Medium,
             &route,
             &security_audit_operation(),
+            false,
         )
         .unwrap();
 
@@ -1240,6 +1276,7 @@ mod security_audit_plan_tests {
             RiskLane::High,
             &route,
             &security_audit_operation(),
+            false,
         )
         .unwrap();
 
@@ -1267,6 +1304,7 @@ mod security_audit_plan_tests {
             RiskLane::Medium,
             &route,
             &security_audit_operation(),
+            false,
         )
         .unwrap();
 
@@ -1320,6 +1358,7 @@ mod security_audit_plan_tests {
             RiskLane::Medium,
             &route,
             &security_audit_operation(),
+            false,
         )
         .unwrap();
 
@@ -1344,6 +1383,7 @@ mod security_audit_plan_tests {
             RiskLane::Medium,
             &route,
             &security_audit_operation(),
+            false,
         )
         .unwrap();
 

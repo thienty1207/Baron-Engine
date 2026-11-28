@@ -1,10 +1,10 @@
 {
   "project": "Baron Engine",
-  "lastUpdated": "2026-10-29",
+  "lastUpdated": "2026-11-28",
   "stableRelease": "5.0.2",
   "downloadableRelease": "5.0.2",
-  "candidateSourceVersion": null,
-  "candidateSourceBranch": null,
+  "candidateSourceVersion": "5.0.3",
+  "candidateSourceBranch": "codex/codex-security-audit-focus",
   "candidateSourceCommit": null,
   "hostedCiRun": {
     "id": 40864426884,
@@ -22,11 +22,11 @@
     "claude"
   ],
   "remainingPhaseCount": 0,
-  "currentPhase": "spec-08-05-safety-recovery-and-failure-handling",
-  "currentPhaseStatus": "SPEC-08_OPEN_PENDING_END_TO_END_ACCEPTANCE; v5.0.2_immutable_release_published; hosted_Linux_and_Windows_CI_passed; automatic_continuation_unverified; target_execution_blocked_without_os_sandbox",
-  "nextAction": "Run end-to-end security audit and remediation acceptance against a representative project and verify a trusted OS sandbox before enabling target execution or closing SPEC-08.",
+  "currentPhase": "codex-security-audit-source-edit-vs-execution-gate",
+  "currentPhaseStatus": "V5.0.3_RELEASE_CANDIDATE_READY_FOR_PUBLICATION; CODEX_SOURCE_EDIT_POLICY_IMPLEMENTED; POST_BUMP_WORKSPACE_TESTS_AND_CLIPPY_PASSED; SPEC-08_E2E_CODEX_DESKTOP_AND_TRUSTED_SANDBOX_ACCEPTANCE_PENDING; OTHER_PROVIDER_DEVELOPMENT_DEFERRED",
+  "nextAction": "Commit and push the tested v5.0.3 source to main, tag the exact main commit, wait for signed Windows/Linux release workflow success, and verify the published assets.",
   "currentRoadmap": {
-    "verifiedMainSha": "75d7ecc59d69631f2a6c213b7196e1a2ed525e09",
+    "verifiedMainSha": "e25571301c7ce4a5a892e0ed51738b27eef4c9aa",
     "specs01Through05": "completed_and_merged",
     "spec06": {
       "status": "not_started",

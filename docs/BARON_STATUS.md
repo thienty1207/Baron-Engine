@@ -1,6 +1,33 @@
 # Baron Build Status
 
-## Current status — v5.0.2 stable; SPEC-08 remains open pending end-to-end acceptance (2026-10-29)
+## Codex security-audit — source fix implemented; acceptance pending (2026-11-28)
+
+User requested that current implementation focus on Codex and security-audit.
+New Claude, VS Code Copilot, and OpenCode adapter development is deferred;
+released Codex and Claude support remain unchanged.
+
+The isolated candidate is based on GitHub main
+`e25571301c7ce4a5a892e0ed51738b27eef4c9aa`, stable v5.0.2. The Codex Prepare
+packet now allows a narrow source edit only when mutation is authorized and no
+blocker remains. The Codex instructions and canonical skill separate that
+permission from target-code execution and security-gate closure.
+
+The source candidate is version 5.0.3. GitHub still serves v5.0.2
+until the exact-main release workflow builds, signs, verifies, and publishes
+the v5.0.3 Windows/Linux assets.
+
+Verification passed: `cargo fmt --all -- --check`,
+`cargo test --workspace --all-targets --no-fail-fast -j 2`, and
+`cargo clippy --workspace --all-targets -- -D warnings`. Focused Codex Prepare,
+projection, and security-audit suites passed as well. The first full test run
+used a stale machine Vault path left at the temporary certification Vault; the
+machine default was restored to `D:\Working\Baron-Vault`, and the complete
+suite then passed with an isolated `BARON_HOME`. SPEC-08 remains open:
+real Codex Desktop acceptance, representative-project end-to-end audit, and
+trusted OS sandbox verification are still pending. No claim of 100% support is
+made.
+
+## Historical status — v5.0.2 stable before the v5.0.3 candidate (2026-10-29)
 
 > Baron Engine 5.0.2 is the stable and downloadable release. SPEC-08 remains
 > **OPEN** until representative-project end-to-end and trusted-sandbox acceptance.

@@ -92,6 +92,26 @@ fn target_codex_cli_install_is_a_thin_core_bridge() {
 }
 
 #[test]
+fn target_codex_install_projects_security_audit_and_separates_edit_from_execution_policy() {
+    let temp = tempdir().unwrap();
+    let repo = temp.path().join("codex-security-audit");
+    let vault = temp.path().join("Vault");
+    fs::create_dir_all(&repo).unwrap();
+    init(&repo, &vault, "--codex");
+
+    let startup = fs::read_to_string(repo.join("AGENTS.md")).unwrap();
+    let skill =
+        fs::read_to_string(repo.join(".baron/core/skills/security-audit/SKILL.md")).unwrap();
+
+    assert!(startup.contains("remediation_policy.auto_fix_authorized"));
+    assert!(startup.contains("sandbox_readiness.execution_allowed"));
+    assert!(skill.contains("source edit only"));
+    assert!(skill.contains("Target-controlled execution remains"));
+    assert!(!skill.contains("Until that spec is implemented"));
+    assert!(!skill.contains("implemented locally but not yet merged"));
+}
+
+#[test]
 fn target_codex_cli_init_is_idempotent_and_preserves_claude() {
     let temp = tempdir().unwrap();
     let repo = temp.path().join("coexist");

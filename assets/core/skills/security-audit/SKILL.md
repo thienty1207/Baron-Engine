@@ -9,18 +9,18 @@ description: Use for bounded security review planning on meaningful application 
 
 This managed skill is the canonical Baron source-code AppSec route. It replaces
 the former Vibe route and remains distinct from the mandatory `security-auditor`
-quality gate. Baron Core selects the route; Codex and Claude only receive its
-projection.
+quality gate. Baron Core owns selection and semantics; supported host adapters
+receive the canonical skill as a projection.
 
 SPEC-08-02 supplies bounded repository inventory plus local language rules and
 static regression fixtures for Python, C++, Java, Rust, Go, TypeScript, and
 C#. SPEC-08-03 adds the versioned six-phase run/finding contract, deterministic
 Core validator, independent-review rules, and target-neutral report model.
-SPEC-08-05 implements fail-closed capability reporting, checkpoint
-revalidation, and safe report publication. The operating-system sandbox
-backend is still unverified, so target audit execution remains `not_run`.
-Inventory, schemas, CLI validation, and corpus presence do not mean an audit
-ran, passed, or found no issues.
+SPEC-08-02 through SPEC-08-05 are present in the stable v5.0.2 source. SPEC-08
+remains open pending representative-project end-to-end acceptance and
+verification of a trusted OS sandbox. Target-controlled execution remains
+`not_run`. Inventory, schemas, CLI validation, and corpus presence do not mean
+an audit ran, passed, or found no issues.
 
 The current execution blocker is `sandbox_backend_unverified`. Preserve it and
 the individual missing-control codes in the host projection; do not translate
@@ -75,6 +75,11 @@ change a security policy or another security-sensitive boundary.
 - Before implementation, assess the planned scope and existing source for
   material trust-boundary risks. If a validated issue crosses into a connected
   in-repository boundary, expand the review scope before remediation.
+- Treat `security_audit.remediation_policy.auto_fix_authorized` as permission
+  for a narrow source edit only, after an in-scope finding is independently
+  confirmed. Require `authority.mutation_allowed`, no Prepare blockers, and the
+  policy field to be true. This does not authorize running target code or
+  closing the finding.
 - Enter remediation only for an in-scope finding whose final candidate verdict
   is `confirmed` and whose independent record review is accepted without a
   correction requiring revalidation. `rejected` and `needs_validation` findings
@@ -143,11 +148,12 @@ change a security policy or another security-sensitive boundary.
   unless Core confirms that the required operating-system sandbox is enforced.
 - Do not probe live systems, exploit findings, change external accounts, or
   perform destructive availability tests.
-- While `sandbox_backend_unverified` is present, preserve remediation and target
-  execution as `not_run`: do not edit target source or run target builds, tests,
-  fixtures, scanners, or scripts. Keep every finding open and report the
-  missing controls. Core contracts and checkpoints do not establish that an
-  operating-system sandbox is active.
+- While `sandbox_backend_unverified` is present, static source review and an
+  explicitly authorized narrow source fix may proceed. Do not run target
+  builds, tests, fixtures, scanners, or scripts. Record regression and re-audit
+  execution as `not_run`, keep remediation incomplete and findings open, and
+  report the missing controls. Core contracts and checkpoints do not establish
+  that an operating-system sandbox is active.
 - Never promote an unverified candidate finding to trusted Vault memory.
 - Never turn a missing check into a pass or a clean security claim.
 
@@ -167,15 +173,12 @@ audit:
 6. Target-neutral reporting derives findings, coverage, and residual checks
    from the validated records.
 
-Automatic repair, regression checks, and re-audit after fixes belong to
-SPEC-08-04. Until that spec is implemented, keep application-task completion
-blocked when its security gate requires an unresolved in-scope fix.
-
-The contract is implemented locally but not yet merged. Target-controlled
-execution is unavailable because no sandbox backend has verified every
-required control. Follow PreparePacket's blocker and report unavailable
-execution plainly. There is no clean audit result while execution remains
-unavailable.
+Automatic remediation and regression-loop contracts are implemented by
+SPEC-08-04 in the stable v5.0.2 source. Target-controlled execution and trusted
+closure remain unavailable because no sandbox backend has verified every
+required control. Follow PreparePacket's separate source-edit authorization and
+sandbox blocker. Report unavailable execution plainly; there is no clean audit
+or verified-fix result while required execution remains unavailable.
 
 ## Output Contract
 
